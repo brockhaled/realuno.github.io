@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dermatology MCQ Quiz</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --border: #dbe4f0;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef4ff, var(--bg));
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0 0 10px;
+      font-size: 2rem;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #60a5fa, var(--primary));
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      padding: 10px 0 0;
+    }
+
+    .question-number {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      background: #fbfdff;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .option input {
+      margin-right: 10px;
+      transform: scale(1.1);
+    }
+
+    .option.correct {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .option.incorrect {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #f0fdf4;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .result-card {
+      display: none;
+      text-align: center;
+      padding: 10px 0 0;
+    }
+
+    .result-card h2 {
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .score {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    .summary {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .review-list {
+      text-align: left;
+      margin-top: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fafcff;
+    }
+
+    .review-item strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .badge.correct { background: #dcfce7; color: var(--success); }
+    .badge.incorrect { background: #fee2e2; color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.6rem; }
+      .question-text { font-size: 1.05rem; }
+      .quiz-box { padding: 18px; }
+      .controls { flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Dermatology MCQ Quiz</h1>
+      <p>Answer 10 multiple-choice questions and get instant feedback with your final score.</p>
+    </div>
+
+    <div class="quiz-box">
+      <div id="quizSection">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progressText">Question 1 of 10</span>
+            <span id="scoreText">Score: 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-number" id="questionNumber"></div>
+          <div class="question-text" id="questionText"></div>
+          <div class="options" id="optionsContainer"></div>
+          <div class="feedback" id="feedbackBox"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-secondary" id="prevBtn">Previous</button>
+          <button class="btn-primary" id="submitBtn">Submit Answer</button>
+          <button class="btn-primary" id="nextBtn">Next</button>
+        </div>
+      </div>
+
+      <div class="result-card" id="resultSection">
+        <h2>Quiz Complete</h2>
+        <div class="score" id="finalScore"></div>
+        <div class="summary" id="finalMessage"></div>
+        <button class="btn-primary" id="restartBtn">Restart Quiz</button>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "Which skin disorder is classically associated with silvery scales on extensor surfaces?",
+        options: ["Eczema", "Psoriasis", "Tinea corporis", "Rosacea"],
+        answer: 1,
+        explanation: "Psoriasis commonly presents with well-demarcated erythematous plaques and silvery scales, often on elbows and knees."
+      },
+      {
+        question: "What is the most common causative organism of impetigo?",
+        options: ["Candida albicans", "Staphylococcus aureus", "Herpes simplex virus", "Pseudomonas aeruginosa"],
+        answer: 1,
+        explanation: "Staphylococcus aureus is a major cause of impetigo, although Streptococcus pyogenes may also be involved."
+      },
+      {
+        question: "Which lesion is considered premalignant and may progress to squamous cell carcinoma?",
+        options: ["Seborrheic keratosis", "Actinic keratosis", "Dermatofibroma", "Cherry angioma"],
+        answer: 1,
+        explanation: "Actinic keratosis is a premalignant lesion caused by chronic sun exposure and can evolve into squamous cell carcinoma."
+      },
+      {
+        question: "Which dermatologic condition is characterized by wheals and intense itching?",
+        options: ["Urticaria", "Vitiligo", "Melasma", "Alopecia areata"],
+        answer: 0,
+        explanation: "Urticaria presents as transient itchy wheals caused by dermal edema."
+      },
+      {
+        question: "A herald patch followed by a 'Christmas tree' distribution of rash is typical of:",
+        options: ["Pityriasis rosea", "Lichen planus", "Scabies", "Cellulitis"],
+        answer: 0,
+        explanation: "Pityriasis rosea often starts with a herald patch and later develops multiple oval lesions along skin cleavage lines."
+      },
+      {
+        question: "Which condition results in depigmented macules due to loss of melanocytes?",
+        options: ["Vitiligo", "Tinea versicolor", "Psoriasis", "Acne vulgaris"],
+        answer: 0,
+        explanation: "Vitiligo causes well-defined depigmented patches because of destruction or loss of melanocytes."
+      },
+      {
+        question: "The Nikolsky sign is most commonly associated with which disease?",
+        options: ["Pemphigus vulgaris", "Basal cell carcinoma", "Wart", "Seborrheic dermatitis"],
+        answer: 0,
+        explanation: "Pemphigus vulgaris shows a positive Nikolsky sign due to intraepidermal acantholysis."
+      },
+      {
+        question: "Which acne lesion is non-inflammatory?",
+        options: ["Papule", "Pustule", "Nodule", "Comedone"],
+        answer: 3,
+        explanation: "Comedones, either open or closed, are non-inflammatory acne lesions."
+      },
+      {
+        question: "What is the first-line treatment for scabies in many uncomplicated cases?",
+        options: ["Topical permethrin", "Oral acyclovir", "Topical clindamycin", "Oral isotretinoin"],
+        answer: 0,
+        explanation: "Topical permethrin is commonly used as first-line treatment for uncomplicated scabies."
+      },
+      {
+        question: "Which skin cancer most commonly appears as a pearly papule with telangiectasia?",
+        options: ["Melanoma", "Squamous cell carcinoma", "Basal cell carcinoma", "Kaposi sarcoma"],
+        answer: 2,
+        explanation: "Basal cell carcinoma often presents as a pearly papule with telangiectatic vessels and sometimes central ulceration."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let selectedAnswers = Array(questions.length).fill(null);
+    let submitted = Array(questions.length).fill(false);
+    let score = 0;
+
+    const questionNumber = document.getElementById('questionNumber');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const progressText = document.getElementById('progressText');
+    const scoreText = document.getElementById('scoreText');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const quizSection = document.getElementById('quizSection');
+    const resultSection = document.getElementById('resultSection');
+    const finalScore = document.getElementById('finalScore');
+    const finalMessage = document.getElementById('finalMessage');
+    const restartBtn = document.getElementById('restartBtn');
+    const reviewList = document.getElementById('reviewList');
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      questionNumber.textContent = `Question ${currentQuestion + 1}`;
+      questionText.textContent = q.question;
+      progressText.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      scoreText.textContent = `Score: ${score}`;
+      progressFill.style.width = `${((currentQuestion) / questions.length) * 100}%`;
+
+      optionsContainer.innerHTML = '';
+      q.options.forEach((option, index) => {
+        const label = document.createElement('label');
+        label.className = 'option';
+
+        if (submitted[currentQuestion]) {
+          if (index === q.answer) label.classList.add('correct');
+          else if (index === selectedAnswers[currentQuestion] && index !== q.answer) label.classList.add('incorrect');
+        }
+
+        label.innerHTML = `
+          <input type="radio" name="option" value="${index}" ${selectedAnswers[currentQuestion] === index ? 'checked' : ''} ${submitted[currentQuestion] ? 'disabled' : ''}>
+          ${option}
+        `;
+
+        label.addEventListener('click', () => {
+          if (submitted[currentQuestion]) return;
+          selectedAnswers[currentQuestion] = index;
+          renderQuestion();
+        });
+
+        optionsContainer.appendChild(label);
+      });
+
+      if (submitted[currentQuestion]) {
+        const isCorrect = selectedAnswers[currentQuestion] === q.answer;
+        feedbackBox.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+        feedbackBox.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Incorrect.'}</strong> ${q.explanation}`;
+      } else {
+        feedbackBox.className = 'feedback';
+        feedbackBox.style.display = 'none';
+        feedbackBox.innerHTML = '';
+      }
+
+      prevBtn.disabled = currentQuestion === 0;
+      nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Finish Quiz' : 'Next';
+      submitBtn.disabled = submitted[currentQuestion];
+    }
+
+    function submitAnswer() {
+      if (selectedAnswers[currentQuestion] === null) {
+        alert('Please select an answer before submitting.');
+        return;
+      }
+      if (!submitted[currentQuestion]) {
+        submitted[currentQuestion] = true;
+        if (selectedAnswers[currentQuestion] === questions[currentQuestion].answer) {
+          score++;
+        }
+      }
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (currentQuestion === questions.length - 1) {
+        showResults();
+      } else {
+        currentQuestion++;
+        renderQuestion();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    }
+
+    function showResults() {
+      quizSection.style.display = 'none';
+      resultSection.style.display = 'block';
+      finalScore.textContent = `${score} / ${questions.length}`;
+
+      let message = 'Nice work!';
+      if (score === questions.length) message = 'Outstanding — perfect score!';
+      else if (score >= 8) message = 'Excellent dermatology knowledge.';
+      else if (score >= 5) message = 'Good effort — you have a solid foundation.';
+      else message = 'Keep practicing — review the explanations below.';
+
+      finalMessage.textContent = message;
+      reviewList.innerHTML = '';
+
+      questions.forEach((q, i) => {
+        const item = document.createElement('div');
+        item.className = 'review-item';
+        const isCorrect = selectedAnswers[i] === q.answer;
+        item.innerHTML = `
+          <span class="badge ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+          <strong>${i + 1}. ${q.question}</strong>
+          <div><strong>Your answer:</strong> ${selectedAnswers[i] !== null ? q.options[selectedAnswers[i]] : 'No answer selected'}</div>
+          <div><strong>Correct answer:</strong> ${q.options[q.answer]}</div>
+          <div><strong>Explanation:</strong> ${q.explanation}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      selectedAnswers = Array(questions.length).fill(null);
+      submitted = Array(questions.length).fill(false);
+      score = 0;
+      quizSection.style.display = 'block';
+      resultSection.style.display = 'none';
+      renderQuestion();
+    }
+
+    submitBtn.addEventListener('click', submitAnswer);
+    nextBtn.addEventListener('click', nextQuestion);
+    prevBtn.addEventListener('click', previousQuestion);
+    restartBtn.addEventListener('click', restartQuiz);
+
+    renderQuestion();
+  </script>
+</body>
+</html>
